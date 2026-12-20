@@ -79,8 +79,9 @@
   }
 
   async function copyPhotoAnchorUrl(photo, targetBtn = els.lbCopyLinkBtn) {
-    const base = window.location.href.split("#")[0];
-    const url = `${base}#${photo.t}-${pad3(photo.si)}`;
+    const base = window.location.href.split("#")[0].split("?")[0];
+    const baseDir = base.endsWith("/") ? base : base.replace(/\/[^/]*$/, "/");
+    const url = `${baseDir}p/${photo.t}-${pad3(photo.si)}.html`;
 
     let copied = false;
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -269,6 +270,15 @@
 
     const bar = document.createElement("div");
     bar.className = "feed-card-bar";
+
+    const dlIconLink = document.createElement("a");
+    dlIconLink.className = "feed-icon-btn";
+    dlIconLink.href = `fotos/full/${photo.f}`;
+    dlIconLink.download = `joana-thomaz-${photo.f}`;
+    dlIconLink.setAttribute("aria-label", "Salvar foto");
+    dlIconLink.title = "Salvar foto";
+    dlIconLink.innerHTML = `<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+
     const shareIconBtn = document.createElement("button");
     shareIconBtn.type = "button";
     shareIconBtn.className = "feed-icon-btn";
@@ -279,6 +289,8 @@
       <svg class="icon-check hidden" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
     `;
     shareIconBtn.addEventListener("click", () => copyPhotoAnchorUrl(photo, shareIconBtn));
+
+    bar.appendChild(dlIconLink);
     bar.appendChild(shareIconBtn);
 
     card.appendChild(head);
