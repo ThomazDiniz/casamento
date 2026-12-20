@@ -2,497 +2,124 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joana & Thomaz · 10.10.2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Álbum de Fotos · Joana &amp; Thomaz · 10.10.2026</title>
+  <meta name="description" content="Álbum de fotos do casamento de Joana & Thomaz — 10 de outubro de 2026, João Pessoa." />
+  <meta property="og:title" content="Álbum de Fotos · Joana & Thomaz" />
+  <meta property="og:description" content="Reviva os melhores momentos do nosso grande dia — Making Of, Cerimônia e Recepção." />
+  <meta property="og:image" content="https://thomazdiniz.github.io/casamento/fotos/thumbs/cerimonia_150.webp" />
+  <meta property="og:type" content="website" />
   <link rel="canonical" href="https://thomazdiniz.github.io/casamento/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --olive-dark:   #2e3328;
-      --olive-deep:   #3d4434;
-      --olive:        #546044;
-      --olive-mid:    #6a7252;
-      --olive-accent: #8a9470;
-      --olive-light:  #adb594;
-      --olive-pale:   #dde0cc;
-      --cream:        #f4f1e8;
-      --cream-warm:   #ede9dc;
-      --white:        #ffffff;
-      --text-dark:    #1e1e1e;
-      --text-body:    #3a3a3a;
-      --text-mid:     #555;
-      --gold:         #9a7a2e;
-      --gold-light:   #b89240;
-      --serif: 'Cormorant Garamond', Georgia, serif;
-      --sans:  'Jost', system-ui, sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--sans);
-      background: var(--cream);
-      color: var(--text-body);
-      font-size: 16px;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* ── HERO ──────────────────────────────────────────────────── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2.5rem 2rem 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    #hero {
-      background:
-        radial-gradient(ellipse 70% 55% at 50% 5%,  rgba(84,96,68,.22) 0%, transparent 65%),
-        radial-gradient(ellipse 45% 65% at 85% 95%, rgba(46,51,40,.16) 0%, transparent 55%),
-        radial-gradient(ellipse 35% 40% at 10% 80%, rgba(107,118,82,.10) 0%, transparent 50%),
-        var(--cream);
-    }
-
-    .hero-epigrafe {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(1.5rem, 3vw, 2.4rem);
-      font-weight: 400;
-      color: var(--olive-deep);
-      line-height: 1.7;
-      max-width: 600px;
-      margin-bottom: 3rem;
-    }
-    .hero-epigrafe span {
-      font-style: normal;
-      font-size: 0.85rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      display: block;
-      margin-top: 0.6rem;
-      color: var(--olive-mid);
-    }
-
-    .hero-pre {
-      font-size: 0.68rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--olive-mid);
-      margin-bottom: 2.5rem;
-    }
-    .hero-names {
-      font-family: var(--serif);
-      font-weight: 300;
-      font-size: clamp(3.5rem, 10vw, 7rem);
-      color: var(--olive-dark);
-      line-height: 1;
-      letter-spacing: -0.01em;
-    }
-    .hero-amp {
-      display: block;
-      font-style: italic;
-      font-size: clamp(4rem, 11vw, 8rem);
-      color: var(--olive-accent);
-      line-height: 0.82;
-      margin: 0.08em 0;
-    }
-    .hero-rule {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      margin: 2.5rem auto;
-      width: 200px;
-    }
-    .hero-rule::before, .hero-rule::after {
-      content: ''; flex: 1; height: 1px; background: var(--olive-light);
-    }
-    .hero-rule-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--olive-accent); }
-    .hero-date {
-      font-size: 1rem;
-      font-weight: 300;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--olive);
-    }
-    .hero-tagline {
-      margin-top: 1.25rem;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
-      color: var(--olive-mid);
-      font-weight: 300;
-    }
-
-    /* Radial location circles */
-    .hero-locais {
-      display: flex;
-      gap: clamp(2rem, 6vw, 5rem);
-      margin-top: 3.5rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .hero-local-link {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.9rem;
-      text-decoration: none;
-      color: inherit;
-    }
-    .hero-local-circle {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      border: 1px solid var(--olive-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color .3s, background .3s, transform .3s, box-shadow .3s;
-    }
-    .hero-local-link:hover .hero-local-circle {
-      border-color: var(--olive);
-      background: rgba(173,181,148,.15);
-      transform: scale(1.08);
-      box-shadow: 0 8px 28px rgba(46,51,40,.12);
-    }
-    .hero-local-circle svg {
-      width: 30px; height: 30px;
-      stroke: var(--olive-accent); fill: none; stroke-width: 1.5;
-      transition: stroke .3s;
-    }
-    .hero-local-link:hover .hero-local-circle svg { stroke: var(--olive-deep); }
-    .hero-local-tag {
-      font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--olive-mid); text-align: center;
-    }
-    .hero-local-name {
-      font-family: var(--serif); font-size: 1.15rem; font-weight: 400;
-      color: var(--olive-dark); text-align: center; line-height: 1.3; max-width: 150px;
-    }
-    .hero-local-hora {
-      font-size: 0.9rem; color: var(--olive); letter-spacing: 0.07em; font-weight: 500;
-    }
-    .hero-local-cta {
-      font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--olive-light); border-bottom: 1px solid var(--olive-pale);
-      padding-bottom: 1px; transition: color .2s, border-color .2s;
-    }
-    .hero-local-link:hover .hero-local-cta { color: var(--gold); border-color: var(--gold-light); }
-
-    .scroll-cue {
-      margin-top: 4rem;
-      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
-      color: var(--olive-light); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
-      animation: bob 2.4s ease-in-out infinite;
-    }
-    .scroll-cue svg { width: 16px; height: 16px; stroke: var(--olive-light); fill: none; }
-    @keyframes bob {
-      0%, 100% { transform: translateY(0); opacity: .45; }
-      50%       { transform: translateY(6px); opacity: .85; }
-    }
-
-
-    /* ── PRESENTE ──────────────────────────────────────────────── */
-    #presente {
-      background: var(--cream-warm);
-      padding: 3rem 2rem;
-      text-align: center;
-    }
-    .presente-inner {
-      max-width: 580px;
-      margin: 0 auto;
-    }
-    .presente-eyebrow {
-      font-size: 0.85rem; letter-spacing: 0.28em; text-transform: uppercase;
-      color: var(--olive-mid); margin-bottom: 0.8rem;
-    }
-    .presente-heading {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      font-weight: 300;
-      color: var(--olive-dark);
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-    .presente-rule {
-      width: 40px; height: 1px; background: var(--olive-light);
-      margin: 0 auto 2.5rem;
-    }
-    .presente-texto {
-      font-family: var(--serif);
-      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-      font-weight: 300;
-      color: var(--text-mid);
-      line-height: 1.9;
-      margin-bottom: 3rem;
-    }
-    .pix-box {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.85rem;
-      background: var(--white);
-      border: 1px solid var(--olive-pale);
-      padding: 1.5rem 1.75rem;
-      cursor: pointer;
-      transition: background .25s, border-color .25s, box-shadow .25s;
-      width: 220px;
-      max-width: 100%;
-    }
-    .pix-box:hover { border-color: var(--olive-light); box-shadow: 0 4px 16px rgba(61,68,52,.08); }
-    .pix-info { text-align: center; }
-    .pix-label-text {
-      font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--olive-mid); margin-bottom: 0.3rem;
-    }
-    .pix-key {
-      font-family: var(--serif); font-size: 1.2rem;
-      color: var(--olive-dark); letter-spacing: 0.04em;
-      word-break: break-all;
-    }
-    .pix-copy-btn {
-      background: none; border: none; cursor: pointer;
-      color: var(--olive-accent);
-      display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
-      font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
-      font-family: var(--sans); transition: color .2s;
-    }
-    .pix-copy-btn:hover { color: var(--gold); }
-    .pix-print-link { display: none; color: var(--gold); font-size: 0.85rem; }
-    .pix-qr { display: block; width: 160px; height: 160px; }
-    .pix-copy-btn svg { width: 17px; height: 17px; }
-    .pix-feedback {
-      margin-top: 1rem; font-size: 0.8rem;
-      color: var(--olive-mid); font-style: italic;
-      opacity: 0; transition: opacity .3s;
-    }
-    .pix-feedback.show { opacity: 1; }
-    .presente-closing {
-      margin-top: 2.5rem;
-      font-family: var(--serif); font-style: italic;
-      font-size: 1.7rem; color: var(--olive-mid);
-    }
-
-    /* ── RSVP ──────────────────────────────────────────────────── */
-    #rsvp {
-      padding: 3rem 2rem;
-      text-align: center;
-      background: var(--olive-deep);
-    }
-    .rsvp-inner { max-width: 500px; margin: 0 auto; }
-    .rsvp-eyebrow {
-      font-size: 0.85rem; letter-spacing: 0.28em; text-transform: uppercase;
-      color: var(--olive-light); margin-bottom: 0.8rem;
-    }
-    .rsvp-heading {
-      font-family: var(--serif);
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      font-weight: 300; color: var(--white); line-height: 1.2; margin-bottom: 1rem;
-    }
-    .rsvp-rule {
-      width: 40px; height: 1px; background: var(--olive-accent); margin: 0 auto 2.5rem;
-    }
-    .rsvp-desc {
-      font-size: 1.2rem; color: rgba(221,224,204,.8);
-      line-height: 1.8; max-width: 420px; margin: 0 auto;
-    }
-
-    /* ── FOOTER ────────────────────────────────────────────────── */
-    footer {
-      background: var(--olive-dark);
-      text-align: center;
-      padding: 3rem 1rem;
-      border-top: 1px solid rgba(255,255,255,.05);
-    }
-    .footer-names {
-      font-family: var(--serif); font-style: italic; font-size: 1.4rem;
-      color: rgba(244,241,232,.9); font-weight: 300; margin-bottom: 0.5rem;
-    }
-    .footer-date {
-      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--olive-light);
-    }
-
-    /* ── DIVIDER ───────────────────────────────────────────────── */
-    .full-divider {
-      width: 100%; height: 1px;
-      background: linear-gradient(to right, transparent, var(--olive-pale), transparent);
-    }
-
-    /* ── REVEAL ────────────────────────────────────────────────── */
-    .reveal {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity .75s ease, transform .75s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-d1 { transition-delay: .14s; }
-    .reveal-d2 { transition-delay: .28s; }
-
-    /* ── PRINT ─────────────────────────────────────────────────── */
-    @page { margin: 0; size: auto; }
-    @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .scroll-cue { display: none; }
-      .pix-copy-btn { display: none; }
-      .pix-print-link { display: inline-block !important; }
-
-      /* Reduz espaçamentos gerais */
-      #presente, #rsvp, .biblia-content { padding: 2rem 1.5rem !important; }
-      .hero { padding: 3rem 2rem !important; }
-      .presente-heading, .rsvp-heading { font-size: 1.6rem !important; }
-      .presente-texto { margin-bottom: 1.5rem !important; line-height: 1.6 !important; }
-      .presente-rule { margin: 0 auto 1.25rem !important; }
-      .presente-closing { margin-top: 1.25rem !important; }
-      .pix-feedback { margin-top: 0.5rem !important; }
-      .hero-locais { margin-top: 1.5rem !important; }
-      nav { padding: 1rem 2rem !important; }
-    }
-
-    /* ── MOBILE ────────────────────────────────────────────────── */
-    @media (max-width: 480px) {
-      .hero-locais { gap: 2rem; }
-      .hero-local-circle { width: 86px; height: 86px; }
-      .hero-local-circle svg { width: 26px; height: 26px; }
-      .hero-local-name { font-size: 0.88rem; max-width: 110px; }
-      .biblia-content { padding: 4.5rem 1.5rem; }
-      #presente { padding: 5rem 1.5rem; }
-      #rsvp { padding: 5rem 1.5rem; }
-      .pix-box { width: 100%; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="album.css" />
 </head>
 <body>
 
-<!-- HERO -->
-<section id="hero">
-  <p class="hero-epigrafe">"Melhor é serem dois do que um.<br>Porque se um cair,<br>o outro levanta o seu companheiro."<br><span>— Eclesiastes 4:9–10</span></p>
+  <!-- TOP HEADER -->
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" id="brandHome">Joana <span>&amp;</span> Thomaz</a>
+      <span class="header-date">10 · Outubro · 2026</span>
+    </div>
+  </header>
 
-  <p class="hero-pre">Convidamos com alegria</p>
-  <h1 class="hero-names">
-    Joana
-    <span class="hero-amp">&amp;</span>
-    Thomaz
-  </h1>
-  <div class="hero-rule"><div class="hero-rule-dot"></div></div>
-  <p class="hero-date">10 · Outubro · 2026 &nbsp;·&nbsp; Sábado</p>
-  <p class="hero-tagline">— A alegria da nossa união fica completa com a sua presença. —</p>
-
-  <div class="hero-locais">
-    <a class="hero-local-link"
-       href="https://www.google.com/maps/place/Par%C3%B3quia+Santo+Ant%C3%B4nio+de+Lisboa/data=!4m2!3m1!1s0x0:0xa18129106e3074ca?sa=X&ved=1t:2428&ictx=111"
-       target="_blank" rel="noopener">
-      <div class="hero-local-circle">
-        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-      </div>
-      <p class="hero-local-tag">Cerimônia</p>
-      <p class="hero-local-name">Paróquia Santo Antônio de Lisboa</p>
-      <p class="hero-local-hora">09:30h · Tambaú</p>
-      <span class="hero-local-cta">Ver no Maps ↗</span>
-    </a>
-
-    <a class="hero-local-link"
-       href="https://www.google.com/maps/place/Sal+e+Brasa+Jo%C3%A3o+Pessoa/data=!4m2!3m1!1s0x0:0xfad360b52cdc7291?sa=X&ved=1t:2428&ictx=111"
-       target="_blank" rel="noopener">
-      <div class="hero-local-circle">
-        <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
-      </div>
-      <p class="hero-local-tag">Recepção</p>
-      <p class="hero-local-name">Sal e Brasa João Pessoa</p>
-      <p class="hero-local-hora">11:30h · Cabo Branco</p>
-      <span class="hero-local-cta">Ver no Maps ↗</span>
-    </a>
-  </div>
-
-</section>
-
-<!-- RSVP -->
-<section id="rsvp" class="reveal">
-  <div class="rsvp-inner">
-    <p class="rsvp-eyebrow">Confirmação</p>
-    <h2 class="rsvp-heading">Confirme sua presença</h2>
-    <div class="rsvp-rule"></div>
-    <p class="rsvp-desc">
-      Para confirmar sua presença, entre em contato diretamente com os noivos pelo WhatsApp.
-      Sua confirmação nos ajuda muito na organização —
-      e mal podemos esperar para celebrar com você.
-    </p>
-  </div>
-</section>
-
-<div class="full-divider"></div>
-
-<!-- PRESENTE -->
-<section id="presente" class="reveal">
-  <div class="presente-inner">
-    <p class="presente-eyebrow">Presente</p>
-    <h2 class="presente-heading">Sua presença é o nosso maior presente</h2>
-    <div class="presente-rule"></div>
-    <p class="presente-texto">
-      O maior presente é poder celebrar ao lado de quem amamos.<br />
-      Mas se quiserem nos presentear de outra forma,<br />
-      ficaremos de coração cheio por qualquer gesto.
-    </p>
-    <div style="display:flex; flex-direction:row; flex-wrap:wrap; gap:0.75rem; justify-content:center; width:100%;">
-      <div class="pix-box" onclick="copiarPix('pix-joana')">
-        <div class="pix-info">
-          <p class="pix-label-text">Joana</p>
-          <p class="pix-key" id="pix-joana">71999101890</p>
-        </div>
-        <button class="pix-copy-btn" title="Copiar chave">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar
+  <!-- STICKY SECTION TABS & VIEW MODE BAR -->
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner">
+      <div class="tabs" role="tablist" aria-label="Trocar seção">
+        <button type="button" class="tab-btn" role="tab" data-section="making-of" aria-selected="false">
+          Making Of <span class="tab-badge" data-count-for="making-of">75</span>
         </button>
-        <img class="pix-qr" src="qr-joana.png" alt="QR Code PIX Joana" />
-        <p style="font-size:0.78rem; color:var(--olive-light); margin-top:0.4rem; text-align:center;">pix joana</p>
-      </div>
-      <div class="pix-box" onclick="copiarPix('pix-thomaz')">
-        <div class="pix-info">
-          <p class="pix-label-text">Thomaz</p>
-          <p class="pix-key" id="pix-thomaz">83998145078</p>
-        </div>
-        <button class="pix-copy-btn" title="Copiar chave">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar
+        <button type="button" class="tab-btn active" role="tab" data-section="cerimonia" aria-selected="true">
+          Cerimônia <span class="tab-badge" data-count-for="cerimonia">187</span>
         </button>
-        <img class="pix-qr" src="qr-thomaz.png" alt="QR Code PIX Thomaz" />
-        <p style="font-size:0.78rem; color:var(--olive-light); margin-top:0.4rem; text-align:center;">pix thomaz</p>
+        <button type="button" class="tab-btn" role="tab" data-section="recepcao" aria-selected="false">
+          Recepção <span class="tab-badge" data-count-for="recepcao">255</span>
+        </button>
+      </div>
+
+      <div class="view-switch" role="group" aria-label="Modo de visualização">
+        <button type="button" class="view-btn active" data-view="grid" title="Grade (estilo perfil)" aria-label="Modo grade">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </button>
+        <button type="button" class="view-btn" data-view="feed" title="Feed vertical (uma por linha)" aria-label="Modo feed">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="8" rx="1.5"/>
+            <rect x="4" y="13" width="16" height="8" rx="1.5"/>
+          </svg>
+        </button>
       </div>
     </div>
-    <p class="pix-feedback" id="pix-feedback">✓ Chave copiada!</p>
-    <p class="presente-closing">Joana e Thomaz agradecem de coração.</p>
   </div>
-</section>
 
+  <!-- MAIN GALLERY -->
+  <main class="gallery-shell" id="galleryAnchor">
+    <div class="gallery view-grid" id="galleryGrid" aria-live="polite"></div>
 
-<script>
-  // Scroll reveal
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    <div class="load-sentinel" id="loadSentinel" aria-hidden="true"></div>
 
-  // Copiar Pix
-  function copiarPix(id) {
-    const key = document.getElementById(id).textContent.trim();
-    navigator.clipboard.writeText(key).then(() => {
-      const msg = document.getElementById('pix-feedback');
-      msg.classList.add('show');
-      setTimeout(() => msg.classList.remove('show'), 2500);
-    });
-  }
-</script>
+    <!-- NEXT/PREV CHAPTER NAVIGATION AT BOTTOM OF SECTION -->
+    <nav class="chapter-footer" id="chapterFooter" aria-label="Navegar entre momentos"></nav>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p class="footer-names">Joana &amp; Thomaz</p>
+    <p class="footer-date">10 · Outubro · 2026 · João Pessoa, PB</p>
+    <div class="footer-links">
+      <a href="convite/">Ver Convite</a>
+      <span>·</span>
+      <a href="roteiro.html">Roteiro do Dia</a>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button type="button" class="scroll-top hidden" id="scrollTopBtn" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- FULLSCREEN LIGHTBOX VIEWER -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização da foto">
+    <div class="lb-topbar">
+      <div class="lb-info">
+        <span class="lb-section" id="lbSection">Cerimônia</span>
+        <span class="lb-sep">·</span>
+        <span class="lb-counter" id="lbCounter">1 / 187</span>
+      </div>
+      <div class="lb-tools">
+        <button type="button" class="lb-close-btn" id="lbCloseBtn" aria-label="Fechar" title="Fechar (Esc)">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <button type="button" class="lb-arrow lb-prev" id="lbPrevBtn" aria-label="Foto anterior" title="Anterior (←)">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
+      <div class="lb-media-container" id="lbMediaContainer">
+        <div class="lb-loader hidden" id="lbLoader"></div>
+        <img id="lbImage" src="" alt="Foto do casamento" />
+      </div>
+
+      <button type="button" class="lb-arrow lb-next" id="lbNextBtn" aria-label="Próxima foto" title="Próxima (→)">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <div class="lb-bottom-hint">
+      <span>Deslize ou use as setas para navegar</span>
+    </div>
+  </div>
+
+  <script src="album.js"></script>
 </body>
 </html>
