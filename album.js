@@ -33,6 +33,17 @@
     touchStartY: 0,
     touchDeltaX: 0,
     touchDeltaY: 0,
+    zoomScale: 1,
+    panX: 0,
+    panY: 0,
+    isPanning: false,
+    panOriginX: 0,
+    panOriginY: 0,
+    panStartX: 0,
+    panStartY: 0,
+    lastTapTime: 0,
+    lastTapX: 0,
+    lastTapY: 0,
   };
 
   const els = {
@@ -47,6 +58,8 @@
     lightbox: document.getElementById("lightbox"),
     lbSection: document.getElementById("lbSection"),
     lbCounter: document.getElementById("lbCounter"),
+    lbDownloadBtn: document.getElementById("lbDownloadBtn"),
+    lbCopyLinkBtn: document.getElementById("lbCopyLinkBtn"),
     lbCloseBtn: document.getElementById("lbCloseBtn"),
     lbPrevBtn: document.getElementById("lbPrevBtn"),
     lbNextBtn: document.getElementById("lbNextBtn"),
@@ -54,7 +67,57 @@
     lbMediaContainer: document.getElementById("lbMediaContainer"),
     lbLoader: document.getElementById("lbLoader"),
     lbImage: document.getElementById("lbImage"),
+    toast: document.getElementById("toast"),
   };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.toast.classList.add("hidden"), 2200);
+  }
+
+  async function copyPhotoAnchorUrl(photo, targetBtn = els.lbCopyLinkBtn) {
+    const base = window.location.href.split("#")[0];
+    const url = `${base}#${photo.t}-${pad3(photo.si)}`;
+
+    let copied = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      } catch (_) {}
+    }
+
+    if (!copied) {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); copied = true; } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    if (copied) {
+      if (targetBtn) {
+        const shareSvg = targetBtn.querySelector(".icon-share");
+        const checkSvg = targetBtn.querySelector(".icon-check");
+        targetBtn.classList.add("copied");
+        if (shareSvg) shareSvg.classList.add("hidden");
+        if (checkSvg) checkSvg.classList.remove("hidden");
+        clearTimeout(targetBtn._copyTimer);
+        targetBtn._copyTimer = setTimeout(() => {
+          targetBtn.classList.remove("copied");
+          if (shareSvg) shareSvg.classList.remove("hidden");
+          if (checkSvg) checkSvg.classList.add("hidden");
+        }, 1600);
+      }
+      showToast("Link da foto copiado!");
+    }
+  }
 
   function currentSectionPhotos() {
     return state.bySection[state.activeSection] || [];
@@ -204,8 +267,23 @@
     mediaBtn.appendChild(img);
     mediaBtn.addEventListener("click", () => openLightbox(indexInSection));
 
+    const bar = document.createElement("div");
+    bar.className = "feed-card-bar";
+    const shareIconBtn = document.createElement("button");
+    shareIconBtn.type = "button";
+    shareIconBtn.className = "feed-icon-btn";
+    shareIconBtn.setAttribute("aria-label", "Copiar link desta foto");
+    shareIconBtn.title = "Copiar link desta foto";
+    shareIconBtn.innerHTML = `
+      <svg class="icon-share" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      <svg class="icon-check hidden" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    `;
+    shareIconBtn.addEventListener("click", () => copyPhotoAnchorUrl(photo, shareIconBtn));
+    bar.appendChild(shareIconBtn);
+
     card.appendChild(head);
     card.appendChild(mediaBtn);
+    card.appendChild(bar);
     return card;
   }
 
@@ -227,7 +305,55 @@
     state.renderedCount = end;
   }
 
-  // ── LIGHTBOX ────────────────────────────────────────────────
+  // ── LIGHTBOX + ZOOM ─────────────────────────────────────────
+  function applyZoomTransform() {
+    if (state.zoomScale <= 1) {
+      els.lbImage.style.transform = "";
+      els.lightbox.classList.remove("is-zoomed", "is-panning");
+    } else {
+      els.lbImage.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${state.zoomScale})`;
+      els.lightbox.classList.add("is-zoomed");
+    }
+  }
+
+  function clampPan(x, y) {
+    const rect = els.lbImage.getBoundingClientRect();
+    const baseW = rect.width / state.zoomScale;
+    const baseH = rect.height / state.zoomScale;
+    const maxX = Math.max(0, (baseW * (state.zoomScale - 1)) / 2 + 40);
+    const maxY = Math.max(0, (baseH * (state.zoomScale - 1)) / 2 + 40);
+    return {
+      x: Math.max(-maxX, Math.min(maxX, x)),
+      y: Math.max(-maxY, Math.min(maxY, y)),
+    };
+  }
+
+  function resetZoom() {
+    state.zoomScale = 1;
+    state.panX = 0;
+    state.panY = 0;
+    state.isPanning = false;
+    applyZoomTransform();
+  }
+
+  function toggleZoomAt(clientX, clientY) {
+    if (state.zoomScale > 1) {
+      resetZoom();
+      return;
+    }
+    const rect = els.lbImage.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const targetScale = 2.25;
+    state.zoomScale = targetScale;
+    const offsetX = (cx - clientX) * (targetScale - 1);
+    const offsetY = (cy - clientY) * (targetScale - 1);
+    const clamped = clampPan(offsetX, offsetY);
+    state.panX = clamped.x;
+    state.panY = clamped.y;
+    applyZoomTransform();
+  }
+
   function openLightbox(indexInSection) {
     const photos = currentSectionPhotos();
     if (!photos.length) return;
@@ -239,6 +365,7 @@
 
   function closeLightbox() {
     if (state.lightboxIndex < 0) return;
+    resetZoom();
     state.lightboxIndex = -1;
     els.lightbox.classList.add("hidden");
     document.body.style.overflow = "";
@@ -250,6 +377,8 @@
     const photo = photos[state.lightboxIndex];
     if (!photo) return;
 
+    resetZoom();
+
     const meta = SECTION_META[photo.t];
     els.lbSection.textContent = meta ? meta.label : photo.t;
     els.lbCounter.textContent = `${photo.si} / ${photos.length}`;
@@ -259,6 +388,8 @@
     const fullSrc = `fotos/full/${photo.f}`;
     const thumbSrc = `fotos/thumbs/${photo.f}`;
 
+    els.lbDownloadBtn.href = fullSrc;
+    els.lbDownloadBtn.download = `joana-thomaz-${photo.f}`;
     history.replaceState(null, "", `#${photo.t}-${pad3(photo.si)}`);
 
     els.lbLoader.classList.remove("hidden");
@@ -355,35 +486,86 @@
     });
 
     // Lightbox controls
+    els.lbCopyLinkBtn.addEventListener("click", () => {
+      const photo = currentSectionPhotos()[state.lightboxIndex];
+      if (photo) copyPhotoAnchorUrl(photo);
+    });
     els.lbCloseBtn.addEventListener("click", closeLightbox);
     els.lbPrevBtn.addEventListener("click", () => stepLightbox(-1));
     els.lbNextBtn.addEventListener("click", () => stepLightbox(1));
 
     // Close clicking backdrop outside image
     els.lbStage.addEventListener("click", (e) => {
+      if (state.zoomScale > 1) return;
       if (e.target === els.lbStage || e.target === els.lbMediaContainer) {
         closeLightbox();
       }
     });
 
+    // Desktop double-click zoom & mouse drag pan
+    els.lbImage.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      toggleZoomAt(e.clientX, e.clientY);
+    });
+
+    els.lbImage.addEventListener("mousedown", (e) => {
+      if (state.zoomScale <= 1 || e.button !== 0) return;
+      e.preventDefault();
+      state.isPanning = true;
+      state.panStartX = e.clientX;
+      state.panStartY = e.clientY;
+      state.panOriginX = state.panX;
+      state.panOriginY = state.panY;
+      els.lightbox.classList.add("is-panning");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!state.isPanning) return;
+      const clamped = clampPan(
+        state.panOriginX + (e.clientX - state.panStartX),
+        state.panOriginY + (e.clientY - state.panStartY)
+      );
+      state.panX = clamped.x;
+      state.panY = clamped.y;
+      applyZoomTransform();
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!state.isPanning) return;
+      state.isPanning = false;
+      els.lightbox.classList.remove("is-panning");
+    });
+
     // Keyboard navigation
     document.addEventListener("keydown", (e) => {
       if (state.lightboxIndex < 0) return;
-      if (e.key === "Escape") closeLightbox();
+      if (e.key === "Escape") {
+        if (state.zoomScale > 1) resetZoom();
+        else closeLightbox();
+      }
       else if (e.key === "ArrowRight") stepLightbox(1);
       else if (e.key === "ArrowLeft") stepLightbox(-1);
     });
 
-    // Touch swipe navigation on mobile
+    // Touch swipe navigation + double-tap zoom + pan on mobile
     els.lbStage.addEventListener(
       "touchstart",
       (e) => {
         if (e.touches.length !== 1) return;
-        state.touchStartX = e.touches[0].clientX;
-        state.touchStartY = e.touches[0].clientY;
+        const t = e.touches[0];
+        state.touchStartX = t.clientX;
+        state.touchStartY = t.clientY;
         state.touchDeltaX = 0;
         state.touchDeltaY = 0;
-        els.lbMediaContainer.style.transition = "none";
+
+        if (state.zoomScale > 1) {
+          state.isPanning = true;
+          state.panOriginX = state.panX;
+          state.panOriginY = state.panY;
+          els.lightbox.classList.add("is-panning");
+        } else {
+          els.lbMediaContainer.style.transition = "none";
+        }
       },
       { passive: true }
     );
@@ -392,8 +574,21 @@
       "touchmove",
       (e) => {
         if (e.touches.length !== 1) return;
-        state.touchDeltaX = e.touches[0].clientX - state.touchStartX;
-        state.touchDeltaY = e.touches[0].clientY - state.touchStartY;
+        const t = e.touches[0];
+        state.touchDeltaX = t.clientX - state.touchStartX;
+        state.touchDeltaY = t.clientY - state.touchStartY;
+
+        if (state.zoomScale > 1 && state.isPanning) {
+          e.preventDefault();
+          const clamped = clampPan(
+            state.panOriginX + state.touchDeltaX,
+            state.panOriginY + state.touchDeltaY
+          );
+          state.panX = clamped.x;
+          state.panY = clamped.y;
+          applyZoomTransform();
+          return;
+        }
 
         if (Math.abs(state.touchDeltaX) > Math.abs(state.touchDeltaY)) {
           els.lbMediaContainer.style.transform = `translateX(${state.touchDeltaX * 0.45}px)`;
@@ -401,12 +596,37 @@
           els.lbMediaContainer.style.transform = `translateY(${state.touchDeltaY * 0.45}px)`;
         }
       },
-      { passive: true }
+      { passive: false }
     );
 
-    els.lbStage.addEventListener("touchend", () => {
-      els.lbMediaContainer.style.transition = "transform 0.2s ease";
-      els.lbMediaContainer.style.transform = "";
+    els.lbStage.addEventListener("touchend", (e) => {
+      const moved = Math.hypot(state.touchDeltaX, state.touchDeltaY);
+
+      if (state.zoomScale > 1 && state.isPanning) {
+        state.isPanning = false;
+        els.lightbox.classList.remove("is-panning");
+      } else {
+        els.lbMediaContainer.style.transition = "transform 0.2s ease";
+        els.lbMediaContainer.style.transform = "";
+      }
+
+      // Detect double-tap on image
+      if (moved < 12 && e.target === els.lbImage) {
+        const now = Date.now();
+        const dt = now - state.lastTapTime;
+        const dist = Math.hypot(state.touchStartX - state.lastTapX, state.touchStartY - state.lastTapY);
+        if (dt > 0 && dt < 290 && dist < 40) {
+          state.lastTapTime = 0;
+          toggleZoomAt(state.touchStartX, state.touchStartY);
+          return;
+        }
+        state.lastTapTime = now;
+        state.lastTapX = state.touchStartX;
+        state.lastTapY = state.touchStartY;
+        return;
+      }
+
+      if (state.zoomScale > 1) return;
 
       if (Math.abs(state.touchDeltaX) > 55 && Math.abs(state.touchDeltaX) > Math.abs(state.touchDeltaY)) {
         if (state.touchDeltaX < 0) stepLightbox(1);
