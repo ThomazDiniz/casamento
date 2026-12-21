@@ -30,6 +30,10 @@
     <div class="topbar-inner">
       <a class="brand" href="#top" id="brandHome">Joana <span>&amp;</span> Thomaz</a>
       <span class="header-date">Pós-wedding · 2026</span>
+      <button type="button" class="header-dl-btn" id="openDownloadModalBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Baixar todas as fotos</span>
+      </button>
     </div>
   </header>
 
@@ -117,8 +121,44 @@
     </div>
   </div>
 
+  <!-- DOWNLOAD ALL MODAL -->
+  <div class="dl-modal hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+    <div class="dl-modal-card">
+      <div class="dl-modal-head">
+        <h2 id="dlModalTitle">Baixar Pós-wedding</h2>
+        <button type="button" class="dl-modal-close" id="dlModalCloseBtn" aria-label="Fechar">✕</button>
+      </div>
+
+      <div id="dlOptionsView">
+        <p class="dl-modal-desc">
+          Os arquivos em alta definição serão reunidos em um único <code>.zip</code> pronto para salvar no celular ou computador:
+        </p>
+        <div class="dl-section-list">
+          <button type="button" class="dl-option-btn dl-option-primary" data-dl-scope="all">
+            <span class="dl-opt-title">↓ Baixar tudo (fotos + vídeo)</span>
+            <span class="dl-opt-meta">181 itens · ~84 MB</span>
+          </button>
+          <button type="button" class="dl-option-btn" data-dl-scope="photos">
+            <span class="dl-opt-title">Somente as fotos</span>
+            <span class="dl-opt-meta">180 fotos · ~82 MB</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hidden" id="dlProgressView">
+        <p class="dl-progress-label" id="dlProgressLabel">Preparando download...</p>
+        <div class="dl-progress-track">
+          <div class="dl-progress-fill" id="dlProgressFill"></div>
+        </div>
+        <p class="dl-progress-sub" id="dlProgressSub">0 / 0 · 0 MB</p>
+        <button type="button" class="dl-cancel-btn" id="dlCancelBtn">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="zip-download.js"></script>
   <script src="album.js"></script>
 </body>
 </html>

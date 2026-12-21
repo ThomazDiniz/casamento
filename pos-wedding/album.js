@@ -45,7 +45,92 @@
     lbVideo: document.getElementById("lbVideo"),
     lbHint: document.getElementById("lbHint"),
     toast: document.getElementById("toast"),
+    // Download All Modal
+    openDownloadModalBtn: document.getElementById("openDownloadModalBtn"),
+    downloadModal: document.getElementById("downloadModal"),
+    dlModalCloseBtn: document.getElementById("dlModalCloseBtn"),
+    dlOptionsView: document.getElementById("dlOptionsView"),
+    dlProgressView: document.getElementById("dlProgressView"),
+    dlProgressLabel: document.getElementById("dlProgressLabel"),
+    dlProgressFill: document.getElementById("dlProgressFill"),
+    dlProgressSub: document.getElementById("dlProgressSub"),
+    dlCancelBtn: document.getElementById("dlCancelBtn"),
   };
+
+  let downloadAbort = null;
+  function openDownloadModal() {
+    if (!state.items.length) {
+      showToast("Aguarde o carregamento do álbum...");
+      return;
+    }
+    els.dlOptionsView.classList.remove("hidden");
+    els.dlProgressView.classList.add("hidden");
+    els.downloadModal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDownloadModal() {
+    if (downloadAbort) {
+      downloadAbort.abort();
+      downloadAbort = null;
+    }
+    els.downloadModal.classList.add("hidden");
+    if (state.lightboxIndex < 0) document.body.style.overflow = "";
+  }
+
+  async function startZipDownload(scope) {
+    if (!window.WeddingZip) return;
+    const list = scope === "photos" ? state.items.filter((i) => i.k !== "v") : state.items;
+    if (!list.length) return;
+
+    const entries = list.map((it) => ({
+      url: `media/full/${it.f}`,
+      zipPath: it.f,
+    }));
+
+    const zipName = scope === "photos"
+      ? "joana-e-thomaz-pos-wedding-fotos.zip"
+      : "joana-e-thomaz-pos-wedding.zip";
+
+    els.dlOptionsView.classList.add("hidden");
+    els.dlProgressView.classList.remove("hidden");
+    els.dlProgressFill.style.width = "0%";
+    els.dlProgressLabel.textContent = scope === "photos"
+      ? "Baixando todas as fotos..."
+      : "Baixando fotos e vídeo...";
+    els.dlProgressSub.textContent = `0 / ${entries.length} · 0,0 MB`;
+
+    downloadAbort = new AbortController();
+    try {
+      await window.WeddingZip.downloadFilesAsZip({
+        entries,
+        zipName,
+        concurrency: 6,
+        signal: downloadAbort.signal,
+        onProgress: (done, total, bytes) => {
+          const pct = Math.round((done / total) * 100);
+          els.dlProgressFill.style.width = `${pct}%`;
+          els.dlProgressSub.textContent = `${done} / ${total} · ${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
+          if (done === total) {
+            els.dlProgressLabel.textContent = "Montando arquivo .zip...";
+          }
+        },
+      });
+      downloadAbort = null;
+      closeDownloadModal();
+      showToast("Download iniciado!");
+    } catch (err) {
+      downloadAbort = null;
+      if (err && err.name === "AbortError") {
+        showToast("Download cancelado.");
+      } else {
+        console.error(err);
+        showToast("Erro ao gerar o ZIP. Tente novamente.");
+      }
+      els.dlOptionsView.classList.remove("hidden");
+      els.dlProgressView.classList.add("hidden");
+    }
+  }
 
   let toastTimer = null;
   function showToast(msg) {
@@ -391,6 +476,17 @@
   function bindEvents() {
     els.viewBtns.forEach((btn) => {
       btn.addEventListener("click", () => setViewMode(btn.dataset.view));
+    });
+
+    // Download All Modal
+    els.openDownloadModalBtn.addEventListener("click", openDownloadModal);
+    els.dlModalCloseBtn.addEventListener("click", closeDownloadModal);
+    els.dlCancelBtn.addEventListener("click", closeDownloadModal);
+    els.downloadModal.addEventListener("click", (e) => {
+      if (e.target === els.downloadModal && !downloadAbort) closeDownloadModal();
+    });
+    els.downloadModal.querySelectorAll("[data-dl-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => startZipDownload(btn.dataset.dlScope));
     });
 
     const observer = new IntersectionObserver(

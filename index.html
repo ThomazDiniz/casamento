@@ -30,6 +30,10 @@
     <div class="topbar-inner">
       <a class="brand" href="#top" id="brandHome">Joana <span>&amp;</span> Thomaz</a>
       <span class="header-date">10 · Outubro · 2026</span>
+      <button type="button" class="header-dl-btn" id="openDownloadModalBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Baixar todas as fotos</span>
+      </button>
     </div>
   </header>
 
@@ -135,8 +139,55 @@
     </div>
   </div>
 
+  <!-- DOWNLOAD ALL MODAL -->
+  <div class="dl-modal hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+    <div class="dl-modal-card">
+      <div class="dl-modal-head">
+        <h2 id="dlModalTitle">Baixar fotos</h2>
+        <button type="button" class="dl-modal-close" id="dlModalCloseBtn" aria-label="Fechar">✕</button>
+      </div>
+
+      <div id="dlOptionsView">
+        <p class="dl-modal-desc">
+          Baixe todas as fotos em alta definição agrupadas em <code>.zip</code>, ou escolha um momento específico (mais leve no celular):
+        </p>
+        <button type="button" class="dl-option-btn dl-option-primary" data-dl-scope="all">
+          <span class="dl-opt-title">↓ Baixar todas as fotos</span>
+          <span class="dl-opt-meta" id="dlAllMeta">517 fotos · ~192 MB</span>
+        </button>
+
+        <div class="dl-divider"><span>ou por momento</span></div>
+
+        <div class="dl-section-list">
+          <button type="button" class="dl-option-btn" data-dl-scope="making-of">
+            <span class="dl-opt-title">Making Of</span>
+            <span class="dl-opt-meta">75 fotos · ~18 MB</span>
+          </button>
+          <button type="button" class="dl-option-btn" data-dl-scope="cerimonia">
+            <span class="dl-opt-title">Cerimônia</span>
+            <span class="dl-opt-meta">187 fotos · ~52 MB</span>
+          </button>
+          <button type="button" class="dl-option-btn" data-dl-scope="recepcao">
+            <span class="dl-opt-title">Recepção</span>
+            <span class="dl-opt-meta">255 fotos · ~122 MB</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hidden" id="dlProgressView">
+        <p class="dl-progress-label" id="dlProgressLabel">Preparando download...</p>
+        <div class="dl-progress-track">
+          <div class="dl-progress-fill" id="dlProgressFill"></div>
+        </div>
+        <p class="dl-progress-sub" id="dlProgressSub">0 / 0 · 0 MB</p>
+        <button type="button" class="dl-cancel-btn" id="dlCancelBtn">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="zip-download.js"></script>
   <script src="album.js"></script>
 </body>
 </html>
